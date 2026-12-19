@@ -1,0 +1,6 @@
+{
+  "name": "WINTER-AIR — Bengaluru Environmental Intelligence",
+  "description": "WINTERVERSE geospatial environmental intelligence and winter air-risk monitoring dashboard for Bengaluru across five city monitoring zones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

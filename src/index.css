@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+:root {
+  --wa-bg: #04121b;
+  --ink: #ffffff;
+  --wa-glass: rgba(255, 255, 255, 0.155);
+  --wa-glass-line: rgba(255, 255, 255, 0.22);
+  --wa-teal: #7ce0b0;
+  --wa-sky: #8bc9e8;
+  --wa-green: #22c55e;
+  --wa-lime: #84cc16;
+  --wa-yellow: #facc15;
+  --wa-orange: #f97316;
+  --wa-red: #ef4444;
+  --e-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --e-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --e-pen: cubic-bezier(0.37, 0.01, 0.2, 1);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--wa-bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-feature-settings: "kern" 1;
+}
+
+.font-display {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Aurora Weather Liquid-Glass Recipes (Frosted White Translucent over Storm Sky) ── */
+.wa-glass {
+  position: relative;
+  overflow: hidden;
+  contain: layout style;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.22) 28%,
+    rgba(255, 255, 255, 0.20) 78%,
+    rgba(255, 255, 255, 0.165) 100%
+  );
+  backdrop-filter: blur(26px) saturate(118%);
+  -webkit-backdrop-filter: blur(26px) saturate(118%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.wa-glass-dark {
+  position: relative;
+  contain: layout style;
+  background: rgba(6, 22, 32, 0.46);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.wa-glass-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.135) 16%,
+    rgba(255, 255, 255, 0.095) 45%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  backdrop-filter: blur(20px) saturate(116%);
+  -webkit-backdrop-filter: blur(20px) saturate(116%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.wa-glass-tool {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 180ms ease, transform 180ms var(--e-out), border-color 180ms ease;
+}
+
+.wa-glass-tool:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.wa-glass-chip {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.175);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Soft header accent strip for drawer / location highlights */
+.wa-location-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(124, 224, 176, 0.18) 55%,
+    rgba(139, 201, 232, 0.22) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.wa-rail-active {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
+}
+
+.wa-glass-interactive {
+  transition: transform 200ms var(--e-out), border-color 180ms ease, background-color 180ms ease;
+}
+
+.wa-glass-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Specular sheen coda sweeping diagonally across glass panels */
+@keyframes waSheen {
+  from {
+    transform: translate3d(-150%, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(280%, 0, 0) skewX(-18deg);
+  }
+}
+
+.wa-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.17) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-18deg);
+  animation: waSheen 1.15s var(--e-soft) 1.2s 1 both;
+}
+
+/* ── Aurora Weather Entry Choreography ── */
+@keyframes waRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waSlideL {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waSlideR {
+  from {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes waLineUp {
+  from {
+    transform: translate3d(0, 115%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes waPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes waDrawLine {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes waWipeX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.wa-rise {
+  animation: waRiseIn 520ms var(--e-out) both;
+}
+
+.wa-slide-l {
+  animation: waSlideL 720ms var(--e-out) both;
+}
+
+.wa-slide-r {
+  animation: waSlideR 760ms var(--e-out) both;
+}
+
+.wa-pop {
+  animation: waPopIn 520ms var(--e-out) both;
+}
+
+.wa-mask-line {
+  display: block;
+  overflow: hidden;
+}
+
+.wa-mask-line > span {
+  display: block;
+  animation: waLineUp 880ms var(--e-out) both;
+}
+
+.wa-wave-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: waDrawLine 1.5s var(--e-pen) 0.28s both;
+}
+
+.wa-wave-fill-clip {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: waWipeX 1.35s var(--e-pen) 0.48s both;
+}
+
+/* ── Atmospheric Weather Overlays (Compositor-Only) ── */
+@keyframes waCloudDrift {
+  0% { transform: translate3d(-10%, 0, 0); }
+  50% { transform: translate3d(8%, 1.2%, 0); }
+  100% { transform: translate3d(-10%, 0, 0); }
+}
+
+@keyframes waFogFloat {
+  0% { transform: translate3d(-6%, 0, 0); opacity: 0.2; }
+  50% { transform: translate3d(6%, -1%, 0); opacity: 0.36; }
+  100% { transform: translate3d(-6%, 0, 0); opacity: 0.2; }
+}
+
+@keyframes waRainFall {
+  0% { transform: translate3d(8px, -12vh, 0); opacity: 0; }
+  15% { opacity: 0.48; }
+  85% { opacity: 0.34; }
+  100% { transform: translate3d(-24px, 105vh, 0); opacity: 0; }
+}
+
+@keyframes waRainRipple {
+  0% { transform: scale(0.4); opacity: 0.45; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+@keyframes waLightningFlash {
+  0%, 93%, 100% { opacity: 0; }
+  94.2% { opacity: 0.22; }
+  95.4% { opacity: 0.04; }
+  96.8% { opacity: 0.28; }
+  98.2% { opacity: 0; }
+}
+
+@keyframes waWindStreak {
+  0% { transform: translate3d(-25vw, 0, 0); opacity: 0; }
+  20% { opacity: 0.38; }
+  80% { opacity: 0.28; }
+  100% { transform: translate3d(110vw, 0, 0); opacity: 0; }
+}
+
+@keyframes waMapWindFlow {
+  0% { stroke-dashoffset: 36; opacity: 0.28; }
+  50% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0.28; }
+}
+
+.wa-cloud-layer { will-change: transform; animation: waCloudDrift 36s ease-in-out infinite; }
+.wa-fog-layer { will-change: transform, opacity; animation: waFogFloat 24s ease-in-out infinite; }
+.wa-rain-drop { will-change: transform, opacity; animation: waRainFall 1.3s linear infinite; }
+.wa-rain-ripple { will-change: transform, opacity; animation: waRainRipple 2.4s ease-out infinite; }
+.wa-lightning-overlay { will-change: opacity; animation: waLightningFlash 11s ease-in-out infinite; }
+.wa-wind-streak { will-change: transform, opacity; animation: waWindStreak 6.5s linear infinite; }
+.wa-map-wind-arrow { animation: waMapWindFlow 2.2s linear infinite; }
+
+/* Focus accessibility (Aurora white outline) */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Support */
+.reduce-motion .wa-rise,
+.reduce-motion .wa-slide-l,
+.reduce-motion .wa-slide-r,
+.reduce-motion .wa-pop,
+.reduce-motion .wa-mask-line > span,
+.reduce-motion .wa-wave-draw,
+.reduce-motion .wa-wave-fill-clip,
+.reduce-motion .wa-cloud-layer,
+.reduce-motion .wa-fog-layer,
+.reduce-motion .wa-rain-drop,
+.reduce-motion .wa-rain-ripple,
+.reduce-motion .wa-lightning-overlay,
+.reduce-motion .wa-wind-streak,
+.reduce-motion .wa-map-wind-arrow {
+  animation: none !important;
+  transition: none !important;
+}
+
+.reduce-motion .wa-sheen::after {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-rise,
+  .wa-slide-l,
+  .wa-slide-r,
+  .wa-pop,
+  .wa-mask-line > span,
+  .wa-wave-draw,
+  .wa-wave-fill-clip,
+  .wa-cloud-layer,
+  .wa-fog-layer,
+  .wa-rain-drop,
+  .wa-rain-ripple,
+  .wa-lightning-overlay,
+  .wa-wind-streak,
+  .wa-map-wind-arrow {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wa-sheen::after {
+    display: none !important;
+  }
+}
+
+/* Subtle frosted glass scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(4, 18, 27, 0.55); }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.48); }

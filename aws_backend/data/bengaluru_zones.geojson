@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "name": "WINTER_AIR_BENGALURU_LOGICAL_ZONES",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "note": "Application-defined logical zones for WINTER-AIR / WINTERVERSE. Not official administrative boundaries.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "BLR-001",
+      "properties": {
+        "zoneId": "BLR-001",
+        "name": "Central Bengaluru",
+        "short": "Central",
+        "corridor": "Majestic · MG Road · Cubbon Canopy",
+        "centroidLat": 12.976,
+        "centroidLon": 77.592
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[77.554, 13.008], [77.632, 13.004], [77.638, 12.952], [77.574, 12.944], [77.548, 12.976], [77.554, 13.008]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BLR-002",
+      "properties": {
+        "zoneId": "BLR-002",
+        "name": "East Bengaluru",
+        "short": "East",
+        "corridor": "Whitefield · KR Puram · Marathahalli",
+        "centroidLat": 12.985,
+        "centroidLon": 77.716
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[77.638, 13.028], [77.762, 13.022], [77.768, 12.942], [77.694, 12.912], [77.642, 12.952], [77.638, 13.028]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BLR-003",
+      "properties": {
+        "zoneId": "BLR-003",
+        "name": "West Bengaluru",
+        "short": "West",
+        "corridor": "Peenya Industrial · Rajajinagar · Yeshwanthpur",
+        "centroidLat": 13.004,
+        "centroidLon": 77.522
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[77.468, 13.066], [77.548, 13.046], [77.552, 12.968], [77.516, 12.942], [77.468, 12.974], [77.468, 13.066]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BLR-004",
+      "properties": {
+        "zoneId": "BLR-004",
+        "name": "North Bengaluru",
+        "short": "North",
+        "corridor": "Hebbal · Yelahanka · Jakkur Lake Belt",
+        "centroidLat": 13.068,
+        "centroidLon": 77.596
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[77.528, 13.128], [77.674, 13.122], [77.686, 13.044], [77.624, 13.004], [77.560, 13.038], [77.528, 13.128]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BLR-005",
+      "properties": {
+        "zoneId": "BLR-005",
+        "name": "South Bengaluru",
+        "short": "South",
+        "corridor": "Jayanagar · BTM · Electronic City",
+        "centroidLat": 12.906,
+        "centroidLon": 77.596
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[77.508, 12.948], [77.588, 12.942], [77.685, 12.905], [77.668, 12.842], [77.532, 12.848], [77.508, 12.948]]]
+      }
+    }
+  ]
+}
